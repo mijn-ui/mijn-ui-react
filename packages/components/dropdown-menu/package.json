@@ -1,7 +1,7 @@
 {
   "name": "@mijn-ui/react-dropdown-menu",
   "author": "Htet Aung Lin<htetaunglin.coder@gmail.com>",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "homepage": "https://mijn-ui.vercel.app",
   "license": "MIT",
   "type": "module",
@@ -33,9 +33,9 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint-config-custom": "workspace:*",
-    "lucide-react": "^0.479.0",
-    "react": "19.0.1",
-    "react-dom": "19.0.1",
+    "lucide-react": "^1.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsconfig": "workspace:*",
     "tsup-config": "workspace:*"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@mijn-ui/shared-icons",
   "author": "Htet Aung Lin<htetaunglin.coder@gmail.com>",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "homepage": "https://mijn-ui.vercel.app",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
     "build": "tsup"
   },
   "devDependencies": {
-    "react": "19.0.1",
+    "react": "19.3.1",
     "tsconfig": "workspace:*",
     "tsup-config": "workspace:*",
     "@types/react": "^19.0.0"
