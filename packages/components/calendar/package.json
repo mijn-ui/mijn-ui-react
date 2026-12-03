@@ -42,7 +42,7 @@
     "test-utils": "workspace:*"
   },
   "dependencies": {
-    "react-day-picker": "^9.3.0",
+    "react-day-picker": "^10.0.0",
     "@mijn-ui/shared-icons": "workspace:*"
   },
   "peerDependencies": {
