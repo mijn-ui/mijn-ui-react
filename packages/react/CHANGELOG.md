@@ -1,5 +1,65 @@
 # @mijn-ui/react
 
+## 0.9.0
+
+### Minor Changes
+
+- 7ffd7f3: Move to tailwind-variants v4, and use its class merging everywhere.
+  
+  - The `tailwind-variants` peer dependency is now `^4.0.0`.
+  - `tailwind-merge` is no longer a peer dependency. `cn` now merges classes with tailwind-variants' own engine, so an app ships one merge engine instead of two. `cn` gives the same result for every class mijn-ui uses. One difference for arbitrary font values without a label: they now follow Tailwind 4, so `font-[Inter]` is a font family and `font-[700]` a weight.
+  - Components now require `@mijn-ui/react-core` `^0.7.0`.
+  - `extendVariants` no longer accepts `twMergeConfig`, and throws if it is given one.
+  
+  **Migration**
+  
+  1. Run `pnpm add tailwind-variants@^4`. Until you do, pnpm warns about an unmet peer dependency.
+  2. If your app doesn't import `tailwind-merge` itself, you can remove it. If it does, either keep it (your app then ships two merge engines) or alias it to `tailwind-variants` as the upstream guide describes.
+  3. If your app has its own `tv()` recipes, check them against the [tailwind-variants v3 → v4 guide](https://github.com/heroui-inc/tailwind-variants/blob/main/.docs/migrations/v3-to-v4.md). The changes most likely to matter:
+     - `twMergeConfig` must be imported from `tailwind-variants/config`. Passing it through the default import throws when the recipe is defined.
+     - Unknown keys in `variants`, `compoundVariants`, `defaultVariants` and slot names are now compile errors.
+     - An empty class list returns `""` instead of `undefined`. This applies to `tv()`, `cn()`, `cx()` and mijn-ui's exported `*Styles` recipes.
+     - `cn("a", 0)` from tailwind-variants now returns `"a"`.
+
+### Patch Changes
+
+- Updated dependencies [7ffd7f3]
+  - @mijn-ui/react-core@0.7.0
+  - @mijn-ui/react-accordion@0.6.0
+  - @mijn-ui/react-alert@0.5.0
+  - @mijn-ui/react-alert-dialog@0.5.0
+  - @mijn-ui/react-autocomplete@0.4.0
+  - @mijn-ui/react-avatar@0.5.0
+  - @mijn-ui/react-badge@0.7.0
+  - @mijn-ui/react-breadcrumb@0.3.0
+  - @mijn-ui/react-button@0.8.0
+  - @mijn-ui/react-calendar@0.5.0
+  - @mijn-ui/react-card@0.6.0
+  - @mijn-ui/react-charts@0.2.0
+  - @mijn-ui/react-checkbox@0.5.0
+  - @mijn-ui/react-command@0.5.0
+  - @mijn-ui/react-dialog@0.5.0
+  - @mijn-ui/react-dropdown-menu@0.5.0
+  - @mijn-ui/react-input@0.7.0
+  - @mijn-ui/react-label@0.5.0
+  - @mijn-ui/react-pagination@0.5.0
+  - @mijn-ui/react-popover@0.5.0
+  - @mijn-ui/react-progress@0.5.0
+  - @mijn-ui/react-radio-group@0.5.0
+  - @mijn-ui/react-scroll-area@0.5.0
+  - @mijn-ui/react-segmented-control@0.2.0
+  - @mijn-ui/react-select@0.5.0
+  - @mijn-ui/react-separator@0.5.0
+  - @mijn-ui/react-skeleton@0.5.0
+  - @mijn-ui/react-slider@0.2.0
+  - @mijn-ui/react-switch@0.5.0
+  - @mijn-ui/react-table@0.5.0
+  - @mijn-ui/react-tabs@0.5.0
+  - @mijn-ui/react-textarea@0.5.0
+  - @mijn-ui/react-toast@0.3.0
+  - @mijn-ui/react-tooltip@0.2.0
+  - @mijn-ui/react-collapsible@0.4.2
+
 ## 0.8.1
 
 ### Patch Changes
